@@ -1,40 +1,77 @@
-# DDL
-
 ```sql
-create table category
-(
-    id   int auto_increment
-        primary key,
-    name varchar(20) not null
-);
+-- MySQL dump 10.13  Distrib 8.0.28, for macos12.2 (x86_64)
+--
+-- Host: 127.0.0.1    Database: commerce
+-- ------------------------------------------------------
+-- Server version	8.0.28
 
-create table category_has_template_items
-(
-    id              int auto_increment
-        primary key,
-    category_id     int          not null,
-    label           varchar(200) not null,
-    type            varchar(20)  not null,
-    data_key        varchar(50)  not null,
-    required        bit          not null,
-    sequence        smallint     not null,
-    placeholder     varchar(100) null,
-    help_text       varchar(100) null,
-    checkbox_values varchar(200) null,
-    initial_value   varchar(100) null,
-    constraint category_has_template_items_ibfk_1
-        foreign key (category_id) references category (id)
-);
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-```
+--
+-- Table structure for table `product_category_templates`
+--
 
-# DML
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `product_category_templates` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `category_id` int NOT NULL,
+  `label` varchar(200) NOT NULL,
+  `type` varchar(20) NOT NULL,
+  `data_key` varchar(50) NOT NULL,
+  `required` bit(1) NOT NULL,
+  `sequence` smallint NOT NULL,
+  `placeholder` varchar(100) DEFAULT NULL,
+  `help_text` varchar(100) DEFAULT NULL,
+  `checkbox_values` varchar(200) DEFAULT NULL,
+  `initial_value` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-```sql
+--
+-- Dumping data for table `product_category_templates`
+--
 
-INSERT INTO commerce.category (id, name) VALUES (1, '체험권');
+INSERT INTO `product_category_templates` VALUES (1,1,'추천 대상','TEXTAREA','recommendTo',_binary '',0,'예) 몸이 뻐근한 분, 건강한 몸을 만들고 싶은 분','이 체험을 추천하고 싶은 사람은 누구인지 알려주세요.',NULL,NULL),(2,1,'가게 소개','TEXTAREA','storeInfo',_binary '',1,'예) 저희 가게는 ....','체험하는 공간이 어떤지, 얼마나 전문성이 있는지 소개한다면 믿음을 가질 수 있어요.',NULL,NULL),(3,1,'이용 안내','TEXTAREA','serviceInfo',_binary '\0',2,'예) 체험 소요시간, 유의사항, 예약방법, 준비물 등','체험 신청 전 알아야 하는 사항이 있다면 알려주세요.',NULL,NULL);
 
-INSERT INTO commerce.category_has_template_items (id, category_id, label, type, data_key, required, sequence, placeholder, help_text, checkbox_values, initial_value) VALUES (1, 1, '추천 대상', 'TEXTAREA', 'recommendTo', true, 0, '예) 몸이 뻐근한 분, 건강한 몸을 만들고 싶은 분', '이 체험을 추천하고 싶은 사람은 누구인지 알려주세요.', null, null);
-INSERT INTO commerce.category_has_template_items (id, category_id, label, type, data_key, required, sequence, placeholder, help_text, checkbox_values, initial_value) VALUES (2, 1, '가게 소개', 'TEXTAREA', 'storeInfo', true, 1, '예) 저희 가게는 ....', '체험하는 공간이 어떤지, 얼마나 전문성이 있는지 소개한다면 믿음을 가질 수 있어요.', null, null);
-INSERT INTO commerce.category_has_template_items (id, category_id, label, type, data_key, required, sequence, placeholder, help_text, checkbox_values, initial_value) VALUES (3, 1, '이용 안내', 'TEXTAREA', 'serviceInfo', false, 2, '예) 체험 소요시간, 유의사항, 예약방법, 준비물 등', '체험 신청 전 알아야 하는 사항이 있다면 알려주세요.', null, null);
+--
+-- Table structure for table `category`
+--
+
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `category` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(20) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `category`
+--
+
+INSERT INTO `category` VALUES (1,'체험권');
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2022-03-14 19:04:15
+
 ```
